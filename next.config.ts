@@ -31,6 +31,23 @@ const nextConfig: NextConfig = {
   },
   output: 'standalone',
   poweredByHeader: false,
+  async redirects() {
+    return [
+      // Legacy Drive browser URLs → path-based routes (drops ?folderId=&trail=)
+      {
+        source: '/question-papers',
+        has: [
+          {
+            type: 'query',
+            key: 'folderId',
+            value: '(?<folderId>[^&]+)',
+          },
+        ],
+        destination: '/question-papers/:folderId?folderId=&trail=',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

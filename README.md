@@ -2,7 +2,7 @@
 
 A modern, responsive web portal for **BCA YCMOU** students to access notes, e-books, previous year question papers, and solved practicals — all in one place.
 
-Official URL: **[https://bcanotes.tech/](https://bcanotes.tech/)**
+Official URL: **[https://www.bcanotes.tech/](https://www.bcanotes.tech/)**
 
 Built with **Next.js**, **React 19**, and **Tailwind CSS 4**.
 
@@ -104,7 +104,7 @@ bcanotes/
    ```
    Add the necessary keys:
    ```env
-   NEXT_PUBLIC_SITE_URL=https://bcanotes.tech
+   NEXT_PUBLIC_SITE_URL=https://www.bcanotes.tech
    GOOGLE_DRIVE_API_KEY=your_api_key_here
    NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=your_web3forms_key_here
    GOOGLE_APPS_SCRIPT_URL=your_google_apps_script_url_here

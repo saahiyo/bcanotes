@@ -568,7 +568,7 @@ export function NoticesClient() {
                     id="link"
                     value={formLink}
                     onChange={(e) => setFormLink(e.target.value)}
-                    placeholder="e.g. https://bcanotes.tech/notes/cpp"
+                    placeholder="e.g. https://www.bcanotes.tech/notes/cpp"
                     disabled={formLoading}
                     className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   />

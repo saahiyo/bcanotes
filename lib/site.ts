@@ -1,14 +1,25 @@
+const CANONICAL_ORIGIN = "https://www.bcanotes.tech";
+
 function resolveSiteUrl(): string {
-  const raw = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.bcanotes.tech")
+  const raw = (process.env.NEXT_PUBLIC_SITE_URL || CANONICAL_ORIGIN)
     .trim()
     .replace(/\/+$/, "");
 
-  // Normalize apex domain to www so canonicals & sitemaps never hit the 308 redirect
-  if (raw === "https://bcanotes.tech" || raw === "http://bcanotes.tech") {
-    return "https://www.bcanotes.tech";
+  // Keep sitemap/canonicals on www so they never hit the apex → www 308
+  try {
+    const url = new URL(raw);
+    if (url.hostname === "bcanotes.tech" || url.hostname === "www.bcanotes.tech") {
+      return CANONICAL_ORIGIN;
+    }
+  } catch {
+    // Fall through to raw / default below
   }
 
-  return raw;
+  if (raw === "https://bcanotes.tech" || raw === "http://bcanotes.tech") {
+    return CANONICAL_ORIGIN;
+  }
+
+  return raw || CANONICAL_ORIGIN;
 }
 
 export const siteUrl = resolveSiteUrl();
