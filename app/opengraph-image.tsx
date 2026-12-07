@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og';
 
-export const runtime = 'edge';
+// Node runtime avoids Vercel Hobby's 1 MB Edge Function limit for OG images
+export const runtime = 'nodejs';
 export const alt = 'BCA YCMOU - Free Notes, E-Books, Question Papers & Solved Practicals';
 export const size = {
   width: 1200,
@@ -83,7 +84,7 @@ export default async function Image() {
               alignSelf: 'flex-start',
             }}
           >
-            100% Free Forever • Semester 1 to 6
+            100% Free Forever · Semester 1 to 6
           </div>
 
           <div
@@ -121,13 +122,13 @@ export default async function Image() {
             fontWeight: 600,
           }}
         >
-          <span>📝 100+ Unit Notes</span>
-          <span style={{ color: '#52525b' }}>•</span>
-          <span>📖 Digital Textbooks</span>
-          <span style={{ color: '#52525b' }}>•</span>
-          <span>📄 PYQ Archive</span>
-          <span style={{ color: '#52525b' }}>•</span>
-          <span>🧪 Solved Practicals</span>
+          <span>100+ Unit Notes</span>
+          <span style={{ color: '#52525b' }}>·</span>
+          <span>Digital Textbooks</span>
+          <span style={{ color: '#52525b' }}>·</span>
+          <span>PYQ Archive</span>
+          <span style={{ color: '#52525b' }}>·</span>
+          <span>Solved Practicals</span>
         </div>
       </div>
     ),
