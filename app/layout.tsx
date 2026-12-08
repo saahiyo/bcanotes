@@ -5,6 +5,7 @@ import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AuthProvider } from "@/components/auth-provider";
+import { MetricFastProvider } from "@/components/metricfast-provider";
 import { CursorFollower } from "@/components/cursor-follower";
 import { BackToTop } from "@/components/back-to-top";
 import { Toaster } from "@/components/ui/toaster";
@@ -85,13 +86,21 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
             gtag('config', 'G-S0ZS7FXJEE');
           `}
         </Script>
+        <Script
+          defer
+          src="https://umami.ship.biz.id/script.js"
+          data-website-id="4cb73929-ace6-4580-aa8c-69606c08cc86"
+          strategy="afterInteractive"
+        />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <AuthProvider>
-            <CursorFollower />
-            <BackToTop />
-            <Toaster />
-            {children}
-            <CommandMenu />
+            <MetricFastProvider>
+              <CursorFollower />
+              <BackToTop />
+              <Toaster />
+              {children}
+              <CommandMenu />
+            </MetricFastProvider>
           </AuthProvider>
         </ThemeProvider>
         <Analytics />
